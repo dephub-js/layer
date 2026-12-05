@@ -1,10 +1,8 @@
 /* eslint-disable security/detect-object-injection */
-/* eslint-disable security/detect-non-literal-fs-filename */
+
 /* eslint-disable no-await-in-loop */
 import { Disk } from '@dephub/cache';
 import { writeFile } from '@dephub/write';
-import { mkdir } from 'node:fs/promises';
-import path from 'node:path';
 
 import type {
   BuilderContext,
@@ -14,7 +12,6 @@ import type {
 
 import type { ConfigSchema } from './config.ts';
 
-import { canAccess } from './access.ts';
 import { resolveEntries } from './entries.ts';
 import { hasErrorMessage, hasUnknownGroup } from './has.ts';
 import { logError, logMessage, logUpdate } from './log.ts';
@@ -111,6 +108,7 @@ export async function buildLayer(
         if (resolver) {
           data = await resolver({
             contentDir,
+            data,
             defaultOutDir,
             docType,
             entry,
@@ -126,10 +124,6 @@ export async function buildLayer(
             transformers,
             version,
           } satisfies ResolverContext);
-        }
-
-        if (!(await canAccess(path.join(outDir, internalDir)))) {
-          await mkdir(path.join(outDir, internalDir), { recursive: true });
         }
 
         await writeFile(outFilePath, data);

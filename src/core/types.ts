@@ -178,6 +178,8 @@ export interface LayerConfig<
 export interface ResolverContext<
   TParser = unknown,
 > extends BuilderContext<TParser> {
+  /** Processed entry data after parsing, schema validation, and transformation. */
+  data: TParser;
   /** * Source file path currently being resolved. */
   entry: string;
 }
