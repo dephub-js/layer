@@ -1,7 +1,7 @@
 /* eslint-disable security/detect-non-literal-fs-filename */
 
 import { glob, watch } from 'node:fs/promises';
-import * as path from 'node:path';
+import path from 'node:path';
 
 import { hasContentDir } from '#/utils/access.ts';
 import { buildLayer } from '#/utils/build.ts';
@@ -22,7 +22,7 @@ import type { LayerConfig, Watcher, WatcherConfig } from './types.ts';
  *
  * @example
  * ```ts
- * import { path } from '@dephub/path';
+ * import path from 'node:path';
  * import { readFile } from '@dephub/read';
  * import { s } from '@dephub/schema';
  * import { writeFile } from '@dephub/write';

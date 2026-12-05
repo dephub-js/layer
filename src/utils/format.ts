@@ -1,5 +1,5 @@
 import { bold, cyan, dim } from '@dephub/colors';
-import * as path from 'node:path';
+import path from 'node:path';
 
 export function formatDuration(duration: number) {
   return dim(`in ${duration.toFixed(0)}ms`);

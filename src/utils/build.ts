@@ -4,7 +4,7 @@
 import { Disk } from '@dephub/cache';
 import { writeFile } from '@dephub/write';
 import { mkdir } from 'node:fs/promises';
-import * as path from 'node:path';
+import path from 'node:path';
 
 import type {
   BuilderContext,

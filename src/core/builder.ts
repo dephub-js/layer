@@ -21,7 +21,7 @@ import type { Builder, BuilderConfig, LayerConfig } from './types.ts';
  *
  * @example
  * ```ts
- * import { path } from '@dephub/path';
+ * import path from 'node:path';
  * import { readFile } from '@dephub/read';
  * import { s } from '@dephub/schema';
  * import { writeFile } from '@dephub/write';

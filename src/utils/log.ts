@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import { bold, cyan, dim, green, red } from '@dephub/colors';
-import * as path from 'node:path';
+import path from 'node:path';
 
 import type {
   BuilderConfig,
