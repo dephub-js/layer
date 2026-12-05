@@ -180,8 +180,12 @@ export interface ResolverContext<
 > extends BuilderContext<TParser> {
   /** Processed entry data after parsing, schema validation, and transformation. */
   data: TParser;
+
   /** * Source file path currently being resolved. */
   entry: string;
+
+  /** Target output file path for the current entry. */
+  outFilePath: string;
 }
 
 /**

@@ -118,6 +118,7 @@ export async function buildLayer(
             name,
             outDir,
             outExtension,
+            outFilePath,
             parser,
             pattern,
             schemas,
