@@ -14,7 +14,7 @@ import type { LayerConfig } from './types.ts';
  *
  * export default defineConfig({
  *   contentDir: './content',
- *   outDir: '.layer',
+ *   outDir: './dist',
  * });
  * ```
  */

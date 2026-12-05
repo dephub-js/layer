@@ -7,6 +7,7 @@ import {
   logHeader,
   setSilent,
 } from '#/utils/log.ts';
+import { removeOutDir } from '#/utils/remove.ts';
 
 import type { Builder, BuilderConfig, LayerConfig } from './types.ts';
 
@@ -27,7 +28,7 @@ import type { Builder, BuilderConfig, LayerConfig } from './types.ts';
  * import { useBuilder } from '@dephub/layer';
  *
  * const builder = await useBuilder({
- *   defaultOutDir: '.dist',
+ *   defaultOutDir: './dist',
  *   name: 'my-docs',
  *   outExtension: '.json',
  *   parser: async (entry) => {
@@ -87,6 +88,10 @@ export async function useBuilder<TParser = unknown>(
 
     if (!parsedConfig.ok) return;
     setSilent(parsedConfig.silent);
+
+    if (parsedConfig.emptyOutDir) {
+      await removeOutDir(parsedConfig.outDir);
+    }
 
     const { contentDir, name, outDir, version } = parsedConfig;
     if (!(await hasContentDir(name, contentDir))) return;

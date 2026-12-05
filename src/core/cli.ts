@@ -26,7 +26,7 @@ import type { BuilderConfig, CliConfig, LayerConfig } from './types.ts';
  *   version: '1.0.0',
  *   description: 'Build and watch documentation content',
  *   defaultConfigPath: 'layer.config.ts',
- *   defaultOutDir: '.dist',
+ *   defaultOutDir: './dist',
  *   pattern: '**\/*.json',
  *   outExtension: '.json',
  *   parser: async (entry) => {
@@ -61,7 +61,7 @@ export async function useCli<TParser = unknown>(
       shortFlag: 'd',
     })
     .option('outDir', {
-      description: 'The directory where output will be saved (default: .layer)',
+      description: 'The directory where output will be saved (default: ./dist)',
       optional: true,
       shortFlag: 'o',
     })

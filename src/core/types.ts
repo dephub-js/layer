@@ -18,8 +18,33 @@ export type Builder<TParser = unknown> = <
  * Configuration options required to initialize the builder core.
  */
 export interface BuilderConfig<TParser = unknown> {
-  /** * The default directory where output files will be saved. */
-  defaultOutDir: string;
+  /**
+   * Default directory containing the source content files.
+   *
+   * @default './content'
+   */
+  defaultContentDir?: string;
+
+  /**
+   * Default document type used to filter and process entries.
+   *
+   * @default 'Content'
+   */
+  defaultDocType?: string;
+
+  /**
+   * Default directory where output files will be saved.
+   *
+   * @default './dist'
+   */
+  defaultOutDir?: string;
+
+  /**
+   * Empty the output directory (`outDir`) before writing newly generated files.
+   *
+   * @default true
+   */
+  emptyOutDir?: boolean;
 
   /** * The name of the tool or package (used for logging context). */
   name: string;
@@ -130,7 +155,7 @@ export interface LayerConfig<
 
   /**
    * Directory where generated files are written.
-   * @default '.layer'
+   * @default './dist'
    */
   outDir: string;
 

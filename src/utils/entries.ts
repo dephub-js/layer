@@ -1,5 +1,5 @@
-import { path } from '@dephub/path';
 import { glob } from 'fs/promises';
+import * as path from 'node:path';
 
 import type { ConfigSchema } from './config.ts';
 import type { Entries, ImportsMap } from './types.ts';

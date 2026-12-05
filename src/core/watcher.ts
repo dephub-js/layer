@@ -1,13 +1,14 @@
 /* eslint-disable security/detect-non-literal-fs-filename */
 
-import { path } from '@dephub/path';
 import { glob, watch } from 'node:fs/promises';
+import * as path from 'node:path';
 
 import { hasContentDir } from '#/utils/access.ts';
 import { buildLayer } from '#/utils/build.ts';
 import { parseConfig } from '#/utils/config.ts';
 import { formatPattern } from '#/utils/format.ts';
 import { logError, logHeader, setSilent } from '#/utils/log.ts';
+import { removeOutDir } from '#/utils/remove.ts';
 
 import type { LayerConfig, Watcher, WatcherConfig } from './types.ts';
 
@@ -28,7 +29,7 @@ import type { LayerConfig, Watcher, WatcherConfig } from './types.ts';
  * import { useWatcher } from '@dephub/layer';
  *
  * const watcher = await useWatcher({
- *   defaultOutDir: '.dist',
+ *   defaultOutDir: './dist',
  *   name: 'my-docs',
  *   outExtension: '.json',
  *   parser: async (entry) => {
@@ -86,6 +87,10 @@ export async function useWatcher<TParser = unknown>(
 
     if (!parsedConfig.ok) return;
     setSilent(parsedConfig.silent);
+
+    if (parsedConfig.emptyOutDir) {
+      await removeOutDir(parsedConfig.outDir);
+    }
 
     const { contentDir, name, outDir, version } = parsedConfig;
     if (!(await hasContentDir(name, contentDir))) return;

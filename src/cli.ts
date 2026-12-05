@@ -5,7 +5,6 @@ import { useCli } from '#/core/cli.ts';
 
 await useCli({
   defaultConfigPath: 'layer.config.ts',
-  defaultOutDir: '.layer',
   description: __PKG_DESCRIPTION__,
   name: __PKG_NAME__.split('/')[1],
   outExtension: '.json',

@@ -1,9 +1,10 @@
 /* eslint-disable security/detect-object-injection */
 /* eslint-disable security/detect-non-literal-fs-filename */
 /* eslint-disable no-await-in-loop */
-import { path } from '@dephub/path';
+import { Disk } from '@dephub/cache';
 import { writeFile } from '@dephub/write';
 import { mkdir } from 'node:fs/promises';
+import * as path from 'node:path';
 
 import type {
   BuilderContext,
@@ -14,7 +15,6 @@ import type {
 import type { ConfigSchema } from './config.ts';
 
 import { canAccess } from './access.ts';
-import { useCache } from './cache.ts';
 import { resolveEntries } from './entries.ts';
 import { hasErrorMessage, hasUnknownGroup } from './has.ts';
 import { logError, logMessage, logUpdate } from './log.ts';
@@ -54,6 +54,14 @@ export async function buildLayer(
       pattern,
     });
 
+    if (entries.length === 0) {
+      logError(
+        name,
+        `No matching entries found for pattern "${pattern}" in "${contentDir}".`,
+      );
+      return { changed, ok: false };
+    }
+
     if (hasUnknownGroup({ importsMap, name, schemas })) {
       return { changed, ok: false };
     }
@@ -62,7 +70,7 @@ export async function buildLayer(
       return { changed, ok: false };
     }
 
-    const cache = await useCache(outDir);
+    const cache = new Disk(`${outDir}/cache/timestamp.json`);
     const cachedConfig = await cache.get('config');
 
     const configHash = await (async () => {
@@ -124,7 +132,7 @@ export async function buildLayer(
           await mkdir(path.join(outDir, internalDir), { recursive: true });
         }
 
-        await writeFile(outFilePath, JSON.stringify(data, null, 2));
+        await writeFile(outFilePath, data);
 
         logUpdate(mode, {
           duration: performance.now() - start,

@@ -75,9 +75,12 @@ function isValidConfig(config: unknown): config is Record<string, unknown> {
 const configSchema = s
   .object({
     configPath: s.string().optional(),
-    contentDir: s.string().nonempty().default('./content'),
-    defaultOutDir: s.string().nonempty(),
-    docType: s.string().nonempty().default('Content'),
+    contentDir: s.string().nonempty().optional(),
+    defaultContentDir: s.string().nonempty().default('./content'),
+    defaultDocType: s.string().nonempty().default('Content'),
+    defaultOutDir: s.string().nonempty().default('./dist'),
+    docType: s.string().nonempty().optional(),
+    emptyOutDir: s.boolean().default(true),
     exclude: s
       .array(s.string().nonempty())
       .default([])
@@ -98,6 +101,8 @@ const configSchema = s
   .strict()
   .transform((data) => ({
     ...data,
+    contentDir: data.contentDir ?? data.defaultContentDir,
+    docType: data.outDir ?? data.defaultDocType,
     outDir: data.outDir ?? data.defaultOutDir,
   }));
 

@@ -72,7 +72,7 @@ import { readFile } from '@dephub/read';
 
 await useCli({
   defaultConfigPath: 'layer.config.ts',
-  defaultOutDir: '.layer',
+  defaultOutDir: './dist',
   description: 'Build documentation content',
   name: 'my-docs',
   outExtension: '.json',
@@ -90,7 +90,7 @@ import { readFile } from '@dephub/read';
 import { s } from '@dephub/schema';
 
 const builder = await useBuilder({
-  defaultOutDir: '.layer',
+  defaultOutDir: './dist',
   name: 'my-docs',
   outExtension: '.json',
   parser: async (entry) => JSON.parse(await readFile(entry)),
@@ -132,7 +132,7 @@ import { readFile } from '@dephub/read';
 import { s } from '@dephub/schema';
 
 const watcher = await useWatcher({
-  defaultOutDir: '.layer',
+  defaultOutDir: './dist',
   name: 'my-docs',
   outExtension: '.json',
   parser: async (entry) => JSON.parse(await readFile(entry)),

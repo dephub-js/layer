@@ -1,7 +1,7 @@
 {
   "name": "@dephub/layer",
   "type": "module",
-  "version": "1.0.10",
+  "version": "1.1.2",
   "description": "A tiny builder for transforming source content into typed, validated, and cache-aware layers — with first-class CLI, watcher, and programmatic APIs.",
   "types": "dist/index.d.ts",
   "main": "dist/index.js",
@@ -17,7 +17,7 @@
     "check-types": "tsc --noEmit --skipLibCheck",
     "lint": "eslint . --fix --max-warnings 0",
     "fmt": "prettier --write .",
-    "clean": "rm -rf dist .layer",
+    "clean": "rm -rf dist",
     "prepack": "pnpm check && pnpm build",
     "pack": "pnpm pack",
     "build": "vite build",
@@ -57,21 +57,21 @@
   },
   "dependencies": {
     "@dephub/cache": "^3.0.1",
-    "@dephub/colors": "^1.0.1",
+    "@dephub/colors": "^1.0.2",
     "@dephub/command": "^3.0.2",
-    "@dephub/path": "^2.0.1",
-    "@dephub/read": "^1.0.5",
+    "@dephub/path-kit": "^1.0.0",
+    "@dephub/read": "^1.0.6",
     "@dephub/schema": "^1.0.1",
-    "@dephub/write": "^1.0.6"
+    "@dephub/write": "^1.0.7"
   },
   "devDependencies": {
-    "@dephub/eslint-ts": "^1.0.6",
-    "@dephub/glob": "^1.0.3",
-    "@types/node": "^26.6.10",
-    "eslint": "^10.15.0",
-    "prettier": "^3.10.1",
+    "@dephub/eslint-ts": "^1.0.8",
+    "@dephub/fs-kit": "^1.0.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
     "typescript": "6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.1",
     "vite-plugin-dts": "^5.1.2"
   },
   "imports": {
