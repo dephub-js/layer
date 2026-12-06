@@ -107,6 +107,7 @@ export async function buildLayer(
 
         if (resolver) {
           data = await resolver({
+            changed,
             contentDir,
             data,
             defaultOutDir,
