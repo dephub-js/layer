@@ -3,6 +3,7 @@
 /* eslint-disable no-await-in-loop */
 import { Disk } from '@dephub/cache';
 import { writeFile } from '@dephub/write';
+import os from 'node:os';
 
 import type {
   BuilderContext,
@@ -12,6 +13,7 @@ import type {
 
 import type { ConfigSchema } from './config.ts';
 
+import { canAccess } from './access.ts';
 import { resolveEntries } from './entries.ts';
 import { hasErrorMessage, hasUnknownGroup } from './has.ts';
 import { logError, logMessage, logUpdate } from './log.ts';
@@ -67,7 +69,7 @@ export async function buildLayer(
       return { changed, ok: false };
     }
 
-    const cache = new Disk(`${outDir}/cache/timestamp.json`);
+    const cache = new Disk(`${os.tmpdir()}/cache/timestamp.json`);
     const cachedConfig = await cache.get('config');
 
     const configHash = await (async () => {
@@ -79,9 +81,14 @@ export async function buildLayer(
 
     for (const { entry, internalDir, outFilePath } of entries) {
       const mtimeNum = Number(await getMtime(entry));
+      const hasOutFileAccess = await canAccess(outFilePath);
       const cachedMtime = await cache.get(entry);
 
-      if (cachedMtime !== mtimeNum || cachedConfig !== configHash) {
+      if (
+        !hasOutFileAccess ||
+        cachedMtime !== mtimeNum ||
+        cachedConfig !== configHash
+      ) {
         changed = true;
         const start = performance.now();
         let data = await parser(entry);
@@ -107,7 +114,6 @@ export async function buildLayer(
 
         if (resolver) {
           data = await resolver({
-            changed,
             contentDir,
             data,
             defaultOutDir,

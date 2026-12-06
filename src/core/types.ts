@@ -41,8 +41,9 @@ export interface BuilderConfig<TParser = unknown> {
 
   /**
    * Empty the output directory (`outDir`) before writing newly generated files.
+   * Setting this to `true` removes existing cache files inside `outDir`, forcing a full rebuild on the next run.
    *
-   * @default true
+   * @default false
    */
   emptyOutDir?: boolean;
 
@@ -102,9 +103,6 @@ export interface BuilderContext<TParser = unknown>
       | 'pattern'
       | 'version'
     > {
-  /** * Whether the current build produced any file changes. */
-  changed: boolean;
-
   /**
    * Emits a progress line prefixed with the builder name.
    */
@@ -198,6 +196,9 @@ export interface ResolverContext<
 export interface TaskContext<
   TParser = unknown,
 > extends BuilderContext<TParser> {
+  /** * Whether the current build produced any file changes. */
+  changed: boolean;
+
   /** * A nested record mapping internal directories and file names to their relative output file paths. */
   importsMap: ImportsMap;
 }

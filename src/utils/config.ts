@@ -80,7 +80,7 @@ const configSchema = s
     defaultDocType: s.string().nonempty().default('Content'),
     defaultOutDir: s.string().nonempty().default('./dist'),
     docType: s.string().nonempty().optional(),
-    emptyOutDir: s.boolean().default(true),
+    emptyOutDir: s.boolean().default(false),
     exclude: s
       .array(s.string().nonempty())
       .default([])
