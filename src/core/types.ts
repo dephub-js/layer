@@ -116,8 +116,12 @@ export type BuilderContext<
  * CLI-specific fields.
  *
  * @template TParser - The parsed entry type produced by the `parser`.
+ * @template TExtra - Extra configuration fields merged into the context.
  */
-export interface CliConfig<TParser = unknown> extends BuilderConfig<TParser> {
+export interface CliConfig<
+  TParser = unknown,
+  TExtra extends Record<string, unknown> = Record<never, never>,
+> extends BuilderConfig<TParser, TExtra> {
   /**
    * The default path to the configuration file.
    */

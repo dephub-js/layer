@@ -40,9 +40,10 @@ import type { BuilderConfig, CliConfig, LayerConfig } from './types.ts';
  * });
  * ```
  */
-export async function useCli<TParser = unknown>(
-  cliConfig: CliConfig<TParser>,
-): Promise<void> {
+export async function useCli<
+  TParser = unknown,
+  TExtra extends Record<string, unknown> = Record<never, never>,
+>(cliConfig: CliConfig<TParser, TExtra>): Promise<void> {
   const {
     defaultConfigPath,
     description,
@@ -123,12 +124,12 @@ export async function useCli<TParser = unknown>(
         ...configFile,
         ...cliOptions,
         ...args,
-      } satisfies Partial<LayerConfig<Record<never, any>, TParser>>;
+      } as Partial<LayerConfig<Record<never, any>, TParser, TExtra>>;
 
       const resolvedBuilderConfig = {
         ...builderConfig,
         silent: silent ?? builderConfig.silent,
-      } satisfies BuilderConfig<TParser>;
+      } satisfies BuilderConfig<TParser, TExtra>;
 
       if (watch) {
         const watcher = await useWatcher(resolvedBuilderConfig);
