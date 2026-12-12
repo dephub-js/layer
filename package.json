@@ -1,7 +1,7 @@
 {
   "name": "@dephub/layer",
   "type": "module",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "description": "A tiny builder for transforming source content into typed, validated, and cache-aware layers — with a composable CLI API, watcher, and programmatic builder.",
   "types": "dist/index.d.ts",
   "main": "dist/index.js",

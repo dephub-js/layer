@@ -1,4 +1,4 @@
-import type { LayerConfig } from './types.ts';
+import type { DefineConfig, LayerConfig } from './types.ts';
 
 /**
  * Returns a typed `defineConfig` helper that echoes its argument, preserving the
@@ -23,10 +23,12 @@ import type { LayerConfig } from './types.ts';
 export function useConfig<
   TParser = unknown,
   TExtra extends Record<string, unknown> = Record<never, never>,
->() {
+>(): DefineConfig<TParser, TExtra> {
   return function defineConfig<
     TSchemas extends Record<string, any> = Record<never, any>,
-  >(layerConfig: Partial<LayerConfig<TSchemas, TParser> & TExtra>) {
+  >(
+    layerConfig: Partial<LayerConfig<TSchemas, TParser, TExtra>>,
+  ): Partial<LayerConfig<TSchemas, TParser, TExtra>> {
     return layerConfig;
   };
 }

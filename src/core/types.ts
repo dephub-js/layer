@@ -29,6 +29,8 @@ export type Builder<
 
 /**
  * Configuration options required to initialize the builder core.
+ * @template TParser - The parsed entry type produced by the `parser`.
+ * @template TExtra - Extra configuration fields exposed through context objects.
  */
 export interface BuilderConfig<
   TParser = unknown,
@@ -138,6 +140,29 @@ export interface CliConfig<TParser = unknown> extends BuilderConfig<TParser> {
     >
   >;
 }
+
+/**
+ * A `defineConfig` helper produced by `useConfig`.
+ *
+ * Echoes its argument while preserving the inferred configuration types, so it
+ * can be used to author a `layer.config.ts` with full type inference.
+ *
+ * @template TParser - The parsed entry type produced by the `parser`.
+ * @template TExtra - Extra configuration fields merged into the config.
+ *
+ * @example
+ * ```ts
+ * const defineConfig: DefineConfig<{ name: string }> = useConfig<{ name: string }>();
+ *
+ * export default defineConfig({ contentDir: './content' });
+ * ```
+ */
+export type DefineConfig<
+  TParser = unknown,
+  TExtra extends Record<string, unknown> = Record<never, never>,
+> = <TSchemas extends Record<string, any> = Record<never, any>>(
+  layerConfig: Partial<LayerConfig<TSchemas, TParser, TExtra>>,
+) => Partial<LayerConfig<TSchemas, TParser, TExtra>>;
 
 /**
  * Configuration options for building a Layer from source content.

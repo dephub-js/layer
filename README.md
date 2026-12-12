@@ -177,10 +177,10 @@ await watcher({
 
 ### Available exports
 
-| Category  | Functions                                                                                                                              |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Core**  | `useBuilder`, `useWatcher`, `useConfig`, `useCli`                                                                                      |
-| **Types** | `Builder`, `BuilderConfig`, `BuilderContext`, `TaskContext`, `ResolverContext`, `CliConfig`, `LayerConfig`, `Watcher`, `WatcherConfig` |
+| Category  | Functions                                                                                                                                              |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Core**  | `useBuilder`, `useWatcher`, `useConfig`, `useCli`                                                                                                      |
+| **Types** | `Builder`, `BuilderConfig`, `BuilderContext`, `TaskContext`, `ResolverContext`, `CliConfig`, `LayerConfig`, `DefineConfig`, `Watcher`, `WatcherConfig` |
 
 ---
 
