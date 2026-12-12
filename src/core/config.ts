@@ -1,16 +1,18 @@
 import type { LayerConfig } from './types.ts';
 
 /**
- * Defines a Layer configuration.
+ * Returns a typed `defineConfig` helper that echoes its argument, preserving the
+ * inferred configuration types. Intended to be used to author a `layer.config.ts`.
  *
- * Provides type inference and a consistent configuration API.
- *
- * @param layerConfig Layer configuration options.
- * @returns The provided Layer configuration.
+ * @template TParser - The parsed entry type produced by the `parser`.
+ * @template TExtra - Extra configuration fields to expose through context objects.
+ * @returns A `defineConfig` helper that returns the provided Layer configuration.
  *
  * @example
  * ```ts
- * import { defineConfig } from '@dephub/layer/config';
+ * import { useConfig } from '@dephub/layer';
+ *
+ * const defineConfig = useConfig();
  *
  * export default defineConfig({
  *   contentDir: './content',
@@ -18,11 +20,13 @@ import type { LayerConfig } from './types.ts';
  * });
  * ```
  */
-export function defineConfig<
-  TSchemas extends Record<string, any> = Record<never, any>,
+export function useConfig<
   TParser = unknown,
->(
-  layerConfig: Partial<LayerConfig<TSchemas, TParser>>,
-): Partial<LayerConfig<TSchemas, TParser>> {
-  return layerConfig;
+  TExtra extends Record<string, unknown> = Record<never, never>,
+>() {
+  return function defineConfig<
+    TSchemas extends Record<string, any> = Record<never, any>,
+  >(layerConfig: Partial<LayerConfig<TSchemas, TParser> & TExtra>) {
+    return layerConfig;
+  };
 }

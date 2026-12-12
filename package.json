@@ -1,13 +1,10 @@
 {
   "name": "@dephub/layer",
   "type": "module",
-  "version": "1.1.7",
-  "description": "A tiny builder for transforming source content into typed, validated, and cache-aware layers — with first-class CLI, watcher, and programmatic APIs.",
+  "version": "1.1.8",
+  "description": "A tiny builder for transforming source content into typed, validated, and cache-aware layers — with a composable CLI API, watcher, and programmatic builder.",
   "types": "dist/index.d.ts",
   "main": "dist/index.js",
-  "bin": {
-    "layer": "./dist/cli.js"
-  },
   "scripts": {
     "prepublishOnly": "pnpm check && pnpm test && pnpm build",
     "release": "pnpm publish",
@@ -25,6 +22,7 @@
   },
   "keywords": [
     "cli",
+    "build",
     "node",
     "layer",
     "build-tool",
@@ -67,11 +65,11 @@
   "devDependencies": {
     "@dephub/eslint-ts": "^1.0.8",
     "@dephub/fs-kit": "^1.0.0",
-    "@types/node": "^26.6.11",
-    "eslint": "^10.16.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
     "prettier": "^3.10.2",
     "typescript": "6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2"
   },
   "imports": {

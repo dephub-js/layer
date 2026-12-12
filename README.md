@@ -1,6 +1,6 @@
 # @dephub/layer 🧱
 
-> A tiny builder for transforming source content into typed, validated, and cache-aware layers — with first-class CLI, watcher, and programmatic APIs.
+> A tiny builder for transforming source content into typed, validated, and cache-aware layers — with a composable CLI API, watcher, and programmatic builder.
 
 [![NPM version](https://img.shields.io/npm/v/@dephub/layer.svg?style=flat)](https://npmjs.org/package/@dephub/layer)
 [![ESM-only](https://img.shields.io/badge/ESM-only-brightgreen?style=flat)](https://nodejs.org/)
@@ -12,7 +12,7 @@
 - 🔁 **Transformers** — Fully-typed per-group data transforms after validation.
 - ⚡ **Incremental builds** — mtime + config-hash caching skips unchanged files.
 - 👀 **Watch mode** — Debounced file watcher rebuilds automatically on change.
-- 🧩 **CLI & API** — Ships with a ready-to-use CLI (`build` / `b`) and composable functions.
+- 🧩 **CLI API** — `useCli` scaffolds a ready-made `build` / `b` command with all flags (`-d`, `-o`, `-e`, `-c`, `-s`, `-w`); you wire it into your own `bin`.
 - 🪝 **Post-build tasks** — Async hooks receive the full build context (e.g. for manifests).
 
 ---
@@ -28,34 +28,14 @@
 
 ## Usage 🎯
 
-### CLI 💻
-
-```sh
-# Build from the default config (layer.config.ts) and content directory
-layer build
-
-# Build a specific content directory
-layer build ./content
-
-# Filter by document type, custom output dir, exclude folders
-layer build -d Service -o ./dist/services -e drafts temp
-
-# Watch for changes
-layer build -w
-
-# Use a custom config file
-layer build -c ./config/layer.config.ts
-
-# Silent mode (errors still shown)
-layer build -s
-```
-
 ### API 🧩
 
 `layer.config.ts`:
 
 ```ts
-import { defineConfig } from '@dephub/layer';
+import { useConfig } from '@dephub/layer';
+
+const defineConfig = useConfig();
 
 export default defineConfig({
   contentDir: './content/services',
@@ -67,6 +47,7 @@ export default defineConfig({
 `cli.ts`:
 
 ```ts
+#!/usr/bin/env node
 import { useCli } from '@dephub/layer';
 import { readFile } from '@dephub/read';
 
@@ -80,6 +61,34 @@ await useCli({
   parser: async (entry) => JSON.parse(await readFile(entry)),
   version: '1.0.0',
 });
+```
+
+Then expose it in your package.json:
+
+```json
+{ "bin": { "my-docs": "./dist/cli.js" } }
+```
+
+You now have:
+
+```bash
+# Build from the default config (layer.config.ts) and content directory
+my-docs build
+
+# Build a specific content directory
+my-docs build ./content
+
+# Filter by document type, custom output dir, exclude folders
+my-docs build -d Service -o ./dist/services -e drafts temp
+
+# Watch for changes
+my-docs build -w
+
+# Use a custom config file
+my-docs build -c ./config/layer.config.ts
+
+# Silent mode (errors still shown)
+my-docs build -s
 ```
 
 `builder.ts`:
@@ -168,11 +177,10 @@ await watcher({
 
 ### Available exports
 
-| Category   | Functions                                                                                                                              |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Core**   | `useBuilder`, `useWatcher`, `useCli`                                                                                                   |
-| **Config** | `defineConfig`                                                                                                                         |
-| **Types**  | `Builder`, `BuilderConfig`, `BuilderContext`, `TaskContext`, `ResolverContext`, `CliConfig`, `LayerConfig`, `Watcher`, `WatcherConfig` |
+| Category  | Functions                                                                                                                              |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Core**  | `useBuilder`, `useWatcher`, `useConfig`, `useCli`                                                                                      |
+| **Types** | `Builder`, `BuilderConfig`, `BuilderContext`, `TaskContext`, `ResolverContext`, `CliConfig`, `LayerConfig`, `Watcher`, `WatcherConfig` |
 
 ---
 
@@ -182,10 +190,10 @@ await watcher({
 content/
 └── services/
     ├── tech-support/
-    │   └── custom-script-writing-automation.json
+    │   ├── custom-script-writing-automation.json
     │   └── data-encryption-privacy-solutions.json
     └── web-development/
-        └── digital-presence.json
+        ├── digital-presence.json
         └── online-store.json
 ```
 
@@ -194,13 +202,11 @@ content/
 ```text
 dist/
 └── services/
-    ├── cache/
-    │   └── timestamp.json
     ├── tech-support/
-    │   └── custom-script-writing-automation.json
+    │   ├── custom-script-writing-automation.json
     │   └── data-encryption-privacy-solutions.json
     └── web-development/
-        └── digital-presence.json
+        ├── digital-presence.json
         └── online-store.json
 ```
 

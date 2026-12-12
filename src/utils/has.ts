@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import { green } from '@dephub/colors';
 
-import type { ConfigSchema } from './config.ts';
+import type { ConfigSchema } from './schema.ts';
 
 import { formatQuotes } from './format.ts';
 import { logError } from './log.ts';

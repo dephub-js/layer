@@ -1,7 +1,7 @@
 import { glob } from 'fs/promises';
 import path from 'node:path';
 
-import type { ConfigSchema } from './config.ts';
+import type { ConfigSchema } from './schema.ts';
 import type { Entries, ImportsMap } from './types.ts';
 
 import { formatExtension, formatPattern } from './format.ts';

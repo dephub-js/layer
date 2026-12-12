@@ -5,7 +5,11 @@ import dts from 'vite-plugin-dts';
 
 import pkg from './package.json' with { type: 'json' };
 
-const entry = await glob(['src/**/*.ts', '!src/**/*.test.ts']);
+const entry = await glob([
+  'src/**/*.ts',
+  '!src/core/types.ts',
+  '!src/**/*.test.ts',
+]);
 
 const dtsPlugin = dts({
   entryRoot: 'src',

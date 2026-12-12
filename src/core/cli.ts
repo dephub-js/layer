@@ -1,3 +1,4 @@
+/* eslint-disable security/detect-object-injection */
 import { Command, CommandError } from '@dephub/command';
 
 import { useBuilder } from '#/core/builder.ts';
@@ -8,11 +9,13 @@ import { logError } from '#/utils/log.ts';
 import type { BuilderConfig, CliConfig, LayerConfig } from './types.ts';
 
 /**
- * Initializes and executes the command-line interface for the application.
- * Sets up commands, options, configuration loading, and handles execution
- * loops for both single builds and file watching.
+ * Initializes and executes the command-line interface: registers the `build`
+ * command (with options for `contentDir`, `docType`, `outDir`, `exclude`,
+ * `config`, `silent`, `watch`, and any extra options), loads the config file,
+ * and dispatches to either the builder (single build) or the watcher (`--watch`).
  *
- * @param cliConfig CLI + builder configuration.
+ * @template TParser - The parsed entry type produced by the `parser`.
+ * @param cliConfig - CLI and builder configuration.
  * @returns A promise that resolves when the CLI command finishes executing.
  * @throws If an unexpected (non-`CommandError`) error occurs.
  *
@@ -32,28 +35,43 @@ import type { BuilderConfig, CliConfig, LayerConfig } from './types.ts';
  *   parser: async (entry) => {
  *     const raw = await readFile(entry);
  *
- *    return JSON.parse(raw);
- *  },
+ *     return JSON.parse(raw);
+ *   },
  * });
  * ```
  */
 export async function useCli<TParser = unknown>(
   cliConfig: CliConfig<TParser>,
 ): Promise<void> {
-  const { defaultConfigPath, description, ...builderConfig } = cliConfig;
+  const {
+    defaultConfigPath,
+    description,
+    options: extraOptions = {},
+    ...builderConfig
+  } = cliConfig;
   const cmd = new Command()
     .name(builderConfig.name)
     .version(builderConfig.version)
     .description(description);
 
-  cmd
+  const build = cmd
     .command('build', 'Build the project from source content')
     .alias('b')
     .argument('contentDir', {
       description:
         'The directory containing source content (default: ./content)',
       optional: true,
-    })
+    });
+
+  for (const flag in extraOptions) {
+    build.option(
+      flag,
+
+      { ...extraOptions[flag], kind: 'value', optional: true },
+    );
+  }
+
+  build
     .option('docType', {
       description:
         'Specific document type to filter and process (default: Content)',
@@ -72,7 +90,6 @@ export async function useCli<TParser = unknown>(
       optional: true,
       shortFlag: 'e',
     })
-
     .option('config', {
       description: `Path to a custom config file (default: ${defaultConfigPath})`,
       optional: true,
@@ -106,7 +123,7 @@ export async function useCli<TParser = unknown>(
         ...configFile,
         ...cliOptions,
         ...args,
-      } satisfies Partial<LayerConfig>;
+      } satisfies Partial<LayerConfig<Record<never, any>, TParser>>;
 
       const resolvedBuilderConfig = {
         ...builderConfig,

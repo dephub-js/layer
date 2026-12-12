@@ -11,7 +11,7 @@ import type {
   TaskContext,
 } from '#/core/types.ts';
 
-import type { ConfigSchema } from './config.ts';
+import type { ConfigSchema } from './schema.ts';
 
 import { canAccess } from './access.ts';
 import { resolveEntries } from './entries.ts';
@@ -21,10 +21,16 @@ import { getMtime } from './mtime.ts';
 
 export async function buildLayer(
   mode: BuilderContext['mode'],
-  {
+  parsedConfig: ConfigSchema,
+): Promise<{
+  changed: boolean;
+  ok: boolean;
+}> {
+  let changed = false;
+
+  const {
     configPath,
     contentDir,
-    defaultOutDir,
     docType,
     exclude,
     name,
@@ -36,13 +42,7 @@ export async function buildLayer(
     schemas,
     tasks,
     transformers,
-    version,
-  }: ConfigSchema,
-): Promise<{
-  changed: boolean;
-  ok: boolean;
-}> {
-  let changed = false;
+  } = parsedConfig;
 
   try {
     const { entries, importsMap } = await resolveEntries({
@@ -114,23 +114,12 @@ export async function buildLayer(
 
         if (resolver) {
           data = await resolver({
-            contentDir,
             data,
-            defaultOutDir,
-            docType,
             entry,
-            exclude,
             log: (message) => logMessage(name, message),
             mode,
-            name,
-            outDir,
-            outExtension,
             outFilePath,
-            parser,
-            pattern,
-            schemas,
-            transformers,
-            version,
+            ...parsedConfig,
           } satisfies ResolverContext);
         }
 
@@ -153,21 +142,10 @@ export async function buildLayer(
     for await (const task of tasks) {
       await task({
         changed,
-        contentDir,
-        defaultOutDir,
-        docType,
-        exclude,
         importsMap,
         log: (message) => logMessage(name, message),
         mode,
-        name,
-        outDir,
-        outExtension,
-        parser,
-        pattern,
-        schemas,
-        transformers,
-        version,
+        ...parsedConfig,
       } satisfies TaskContext);
     }
   } catch (error) {
